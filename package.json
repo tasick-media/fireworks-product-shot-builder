@@ -1,0 +1,20 @@
+{
+  "name": "fireworks-3d-product-builder",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Dimension-accurate 3D product renderer for consumer fireworks devices.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 4173",
+    "verify": "node tools/verify-geometry.mjs"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.112.2",
+    "three": "^0.185.1"
+  },
+  "devDependencies": {
+    "vite": "^7.1.5"
+  }
+}

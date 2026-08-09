@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Builder — 3D Product Builder</title>
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%F0%9F%8E%86%3C/text%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <div id="app">
+      <aside id="sidebar">
+        <header class="brand">
+          <a class="logo" href="/" title="Back to the site">◈</a>
+          <div class="brand-text">
+            <h1>3D Product Builder</h1>
+            <p>Consumer fireworks renderer</p>
+          </div>
+        </header>
+
+        <div class="scroll">
+          <!-- 1 ----------------------------------------------------------- -->
+          <section class="step">
+            <h2><span class="num">1</span>Shape &amp; size</h2>
+
+            <div class="field">
+              <label for="title">Product name</label>
+              <input id="title" type="text" placeholder="Thunder King 25-shot" autocomplete="off" />
+            </div>
+
+            <div id="shape-picker" class="shape-grid"></div>
+            <p id="shape-blurb" class="blurb"></p>
+
+            <div class="field inline">
+              <label>Units</label>
+              <div class="seg" id="unit-seg">
+                <button type="button" data-unit="mm" class="on">mm</button>
+                <button type="button" data-unit="in">inches</button>
+              </div>
+            </div>
+
+            <div id="params" class="grid2"></div>
+
+            <div class="field">
+              <label for="preset">Start from a known size</label>
+              <select id="preset"></select>
+            </div>
+          </section>
+
+          <!-- 2 ----------------------------------------------------------- -->
+          <section class="step">
+            <h2><span class="num">2</span>Template</h2>
+            <p class="hint">
+              Download the flattened sheet, paint your artwork on layers above it, hide the template, then export a flat
+              image and bring it back in step&nbsp;3.
+            </p>
+
+            <div class="grid2">
+              <div class="field">
+                <label for="dpi">Print resolution</label>
+                <select id="dpi">
+                  <option value="150">150 DPI</option>
+                  <option value="300" selected>300 DPI</option>
+                  <option value="600">600 DPI</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="bleed">Bleed <span class="u"></span></label>
+                <input id="bleed" type="number" step="0.5" min="0" />
+              </div>
+              <div class="field">
+                <label for="safe">Safe margin <span class="u"></span></label>
+                <input id="safe" type="number" step="0.5" min="0" />
+              </div>
+              <div class="field">
+                <label for="gutter">Gutter <span class="u"></span></label>
+                <input id="gutter" type="number" step="0.5" min="0" />
+              </div>
+            </div>
+
+            <div id="sheet-info" class="readout"></div>
+            <div id="layout-notes"></div>
+
+            <div class="btn-row">
+              <button id="dl-png" class="btn primary" type="button">Download PNG</button>
+              <button id="dl-svg" class="btn" type="button">Download SVG</button>
+            </div>
+          </section>
+
+          <!-- 3 ----------------------------------------------------------- -->
+          <section class="step">
+            <h2><span class="num">3</span>Artwork</h2>
+
+            <div id="drop" class="drop" tabindex="0" role="button" aria-label="Load artwork">
+              <input id="file" type="file" accept="image/png,image/jpeg,image/webp" hidden />
+              <strong>Drop finished artwork here</strong>
+              <span>or click to choose a PNG / JPG</span>
+            </div>
+            <div id="art-status"></div>
+
+            <label class="check">
+              <input type="checkbox" id="show-template" checked />
+              Show template guides on the model
+            </label>
+
+            <div class="field">
+              <label for="finish">Surface finish</label>
+              <select id="finish"></select>
+            </div>
+          </section>
+
+          <!-- 4 ----------------------------------------------------------- -->
+          <section class="step">
+            <h2><span class="num">4</span>Studio &amp; export</h2>
+
+            <div class="field">
+              <label for="light-preset">Lighting</label>
+              <select id="light-preset"></select>
+              <p id="light-hint" class="blurb tight"></p>
+            </div>
+
+            <label class="check">
+              <input type="checkbox" id="lock-lights" checked />
+              Lock lighting to camera
+            </label>
+
+            <div class="field">
+              <label for="key-angle">Light rotation <output id="key-angle-v"></output></label>
+              <input id="key-angle" type="range" min="-180" max="180" step="1" />
+            </div>
+            <div class="field">
+              <label for="softness">Softness <output id="softness-v"></output></label>
+              <input id="softness" type="range" min="0" max="1" step="0.01" />
+            </div>
+            <div class="field">
+              <label for="exposure">Exposure <output id="exposure-v"></output></label>
+              <input id="exposure" type="range" min="0.3" max="2.2" step="0.01" />
+            </div>
+
+            <label class="check"><input type="checkbox" id="shadow-on" checked /> Ground shadow</label>
+            <div class="field">
+              <label for="shadow-strength">Shadow strength <output id="shadow-strength-v"></output></label>
+              <input id="shadow-strength" type="range" min="0" max="1" step="0.01" />
+            </div>
+            <div class="field">
+              <label for="shadow-soft">Shadow softness <output id="shadow-soft-v"></output></label>
+              <input id="shadow-soft" type="range" min="0" max="1" step="0.01" />
+            </div>
+
+            <div class="field inline">
+              <label>Background</label>
+              <div class="seg" id="bg-seg">
+                <button type="button" data-bg="transparent" class="on">None</button>
+                <button type="button" data-bg="solid">Solid</button>
+                <button type="button" data-bg="gradient">Gradient</button>
+              </div>
+            </div>
+            <div class="field inline" id="bg-color-row" hidden>
+              <label for="bg-color">Colour</label>
+              <input id="bg-color" type="color" value="#ffffff" />
+            </div>
+
+            <div class="rule"></div>
+
+            <div class="grid2">
+              <div class="field span2">
+                <label for="size-preset">Output size</label>
+                <select id="size-preset"></select>
+              </div>
+              <div class="field">
+                <label for="out-w">Width px</label>
+                <input id="out-w" type="number" min="16" step="1" />
+              </div>
+              <div class="field">
+                <label for="out-h">Height px</label>
+                <input id="out-h" type="number" min="16" step="1" />
+              </div>
+            </div>
+
+            <button id="export" class="btn primary big" type="button">Export rendering</button>
+          </section>
+        </div>
+
+        <!-- Rebuilt by src/ui/library.js once the backend is known. -->
+        <footer class="side-footer"></footer>
+      </aside>
+
+      <main id="stage">
+        <div id="viewport"></div>
+        <div id="frame-guide" aria-hidden="true"></div>
+
+        <div id="view-bar">
+          <div class="seg views" id="view-seg"></div>
+          <button id="fit" class="btn small ghost" type="button">Fit</button>
+        </div>
+
+        <div id="warnings"></div>
+        <div id="toast"></div>
+        <div id="gl-error" hidden>
+          <div class="gl-error-box">
+            <h3 id="gl-error-title">The 3D view could not start</h3>
+            <p id="gl-error-msg"></p>
+            <p id="gl-error-help" class="dim"></p>
+            <div class="btn-row centered">
+              <button id="gl-retry" class="btn primary" type="button">Try again</button>
+              <button id="gl-details" class="btn" type="button">Show details</button>
+            </div>
+            <pre id="gl-error-detail" hidden></pre>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Lives outside the footer because the library rebuilds that element. -->
+    <input id="project-file" type="file" accept=".fw3d,application/json" hidden />
+
+    <script type="module" src="/src/app.js"></script>
+  </body>
+</html>
