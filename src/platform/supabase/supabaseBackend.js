@@ -75,7 +75,12 @@ const auth = {
     let unsub = () => {};
     getClient().then((sb) => {
       sb.auth.getUser().then(({ data }) => cb(toUser(data?.user)));
-      const { data } = sb.auth.onAuthStateChange((_e, session) => cb(toUser(session?.user)));
+      const { data } = sb.auth.onAuthStateChange((event, session) => {
+        // Remember a recovery hand-off; the fragment is stripped immediately,
+        // so anything reading it later would miss it.
+        if (event === 'PASSWORD_RECOVERY') sessionStorage.setItem('fw3d.recovery', '1');
+        cb(toUser(session?.user));
+      });
       unsub = () => data.subscription.unsubscribe();
     });
     return () => unsub();
@@ -111,6 +116,35 @@ const auth = {
     const { error } = await sb.auth.signInWithPassword({ email, password });
     fail(error, 'Could not sign in');
     return { pending: false };
+  },
+
+  async resetPassword(email) {
+    const sb = await getClient();
+    // Recovery links must land back on the login page, which detects the
+    // recovery session and swaps to the "choose a new password" form.
+    const { error } = await sb.auth.resetPasswordForEmail(email, {
+      redirectTo: `${location.origin}/login/`,
+    });
+    fail(error, 'Could not send the reset link');
+    return { pending: true };
+  },
+
+  async updatePassword(password) {
+    const sb = await getClient();
+    const { error } = await sb.auth.updateUser({ password });
+    fail(error, 'Could not update your password');
+  },
+
+  /**
+   * Supabase puts a recovery session in the URL fragment and consumes it on
+   * load, firing PASSWORD_RECOVERY. By the time a page script runs that event
+   * may already have passed, so check the raw fragment too.
+   */
+  async isRecovery() {
+    if (/type=recovery/.test(location.hash) || /type=recovery/.test(location.search)) return true;
+    const sb = await getClient();
+    const { data } = await sb.auth.getSession();
+    return Boolean(data?.session && sessionStorage.getItem('fw3d.recovery') === '1');
   },
 
   async signOut() {

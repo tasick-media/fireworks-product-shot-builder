@@ -113,89 +113,22 @@ export class Library {
       return;
     }
 
+    if (signedIn) {
+      const acct = el('a', 'linkish', 'Account');
+      acct.href = '/account/';
+      this.accountLine.appendChild(acct);
+    }
+
     const link = el('button', 'linkish', signedIn ? 'Sign out' : 'Sign in');
     link.type = 'button';
     link.onclick = () => (signedIn ? this._signOut() : this._signIn());
     this.accountLine.appendChild(link);
   }
 
+  // Auth lives on /login/ so there is exactly one place it can go wrong.
+  // Coming back returns you to the builder with your session in place.
   _signIn() {
-    if (!this.authModal) this._buildAuthModal();
-    this.authError.textContent = '';
-    this.authModal.classList.add('open');
-    setTimeout(() => this.authEmail.focus(), 30);
-  }
-
-  _buildAuthModal() {
-    this.authModal = el('div', 'modal');
-    this.authModal.innerHTML = `
-      <div class="modal-card narrow">
-        <header>
-          <h3>Sign in</h3>
-          <button type="button" class="icon-btn" data-close aria-label="Close">✕</button>
-        </header>
-        <div class="modal-body auth-body">
-          <div class="field">
-            <label for="auth-email">Email</label>
-            <input id="auth-email" type="email" autocomplete="email" placeholder="you@company.com" />
-          </div>
-          <div class="field">
-            <label for="auth-password">Password</label>
-            <input id="auth-password" type="password" autocomplete="current-password" placeholder="At least 6 characters" />
-          </div>
-          <p class="auth-error"></p>
-          <div class="btn-row">
-            <button type="button" class="btn primary" data-signin>Sign in</button>
-            <button type="button" class="btn" data-signup>Create account</button>
-          </div>
-          <div class="auth-alt">
-            <button type="button" class="linkish" data-magic>Email me a sign-in link instead</button>
-          </div>
-        </div>
-      </div>`;
-    document.body.appendChild(this.authModal);
-
-    this.authEmail = this.authModal.querySelector('#auth-email');
-    this.authPassword = this.authModal.querySelector('#auth-password');
-    this.authError = this.authModal.querySelector('.auth-error');
-
-    const close = () => this.authModal.classList.remove('open');
-    this.authModal.querySelector('[data-close]').onclick = close;
-    this.authModal.onclick = (e) => {
-      if (e.target === this.authModal) close();
-    };
-
-    const run = async (fn, okMessage) => {
-      const email = this.authEmail.value.trim();
-      if (!email) {
-        this.authError.textContent = 'Enter your email address.';
-        return;
-      }
-      this.authError.textContent = '';
-      try {
-        const result = await fn(email);
-        close();
-        this.deps.toast(typeof okMessage === 'function' ? okMessage(result) : okMessage, { ms: 6000 });
-      } catch (err) {
-        this.authError.textContent = err.message;
-      }
-    };
-
-    this.authModal.querySelector('[data-signin]').onclick = () =>
-      run((email) => this.backend.auth.signInWithPassword(email, this.authPassword.value), 'Signed in');
-
-    this.authModal.querySelector('[data-signup]').onclick = () =>
-      run(
-        (email) => this.backend.auth.signUp(email, this.authPassword.value),
-        (r) => (r.needsConfirmation ? 'Account created — check your email to confirm it' : 'Account created')
-      );
-
-    this.authModal.querySelector('[data-magic]').onclick = () =>
-      run((email) => this.backend.auth.signInWithEmail(email), 'Check your email for the sign-in link');
-
-    this.authPassword.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') this.authModal.querySelector('[data-signin]').click();
-    });
+    location.href = `/login/?next=${encodeURIComponent(location.pathname)}`;
   }
 
   async _signOut() {
@@ -326,7 +259,11 @@ export class Library {
     const snapshot = this.deps.snapshot();
 
     if (this.backend.auth.enabled && (!this.user || this.user.isAnonymous)) {
-      this.deps.toast('Sign in to save products to your account', { ms: 5000 });
+      // Deliberately no redirect: navigating away here would discard whatever
+      // the user has just built. Let them choose when to leave.
+      this.deps.toast('Sign in to save to your account — use Sign in below, or Export file to keep a copy now', {
+        ms: 7000,
+      });
       return;
     }
 

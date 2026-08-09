@@ -30,6 +30,9 @@
  * @property {(email: string) => Promise<{ pending: boolean }>} signInWithEmail  magic link
  * @property {(email: string, password: string) => Promise<{ needsConfirmation: boolean }>} signUp
  * @property {(email: string, password: string) => Promise<{ pending: boolean }>} signInWithPassword
+ * @property {(email: string) => Promise<{ pending: boolean }>} resetPassword   emails a recovery link
+ * @property {(password: string) => Promise<void>} updatePassword               completes a recovery
+ * @property {() => Promise<boolean>} isRecovery   true when the page was opened from a recovery link
  * @property {() => Promise<void>} signOut
  * @property {boolean} enabled  false when the build has no auth configured
  */

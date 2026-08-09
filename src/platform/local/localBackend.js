@@ -88,6 +88,15 @@ const auth = {
   async signInWithPassword() {
     throw new Error('This build has no accounts configured.');
   },
+  async resetPassword() {
+    throw new Error('This build has no accounts configured.');
+  },
+  async updatePassword() {
+    throw new Error('This build has no accounts configured.');
+  },
+  async isRecovery() {
+    return false;
+  },
   async signOut() {},
 };
 

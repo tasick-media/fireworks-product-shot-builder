@@ -26,7 +26,10 @@
       <nav>
         <a href="#how">How it works</a>
         <a href="#features">Features</a>
-        <a class="btn-cta" href="/app/">Open the builder</a>
+        <a href="/login/" data-auth="signed-out">Log in</a>
+        <a href="/account/" data-auth="signed-in" hidden>Account</a>
+        <a class="btn-cta" href="/login/?mode=signup" data-auth="signed-out">Create account</a>
+        <a class="btn-cta" href="/app/" data-auth="signed-in" hidden>Open the builder</a>
       </nav>
     </header>
 
@@ -40,8 +43,12 @@
           web, and video.
         </p>
         <div class="hero-cta">
-          <a class="btn-cta big" href="/app/">Open the builder</a>
-          <span class="cta-note">Runs in your browser. Nothing to install.</span>
+          <a class="btn-cta big" href="/login/?mode=signup" data-auth="signed-out">Create a free account</a>
+          <a class="btn-cta big" href="/app/" data-auth="signed-in" hidden>Open the builder</a>
+          <span class="cta-note">
+            Runs in your browser. Nothing to install.
+            <a href="/app/" data-auth="signed-out">Or try it without an account →</a>
+          </span>
         </div>
       </section>
 

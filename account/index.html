@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Account — 3D Product Builder</title>
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%F0%9F%8E%86%3C/text%3E%3C/svg%3E" />
+    <script type="module" src="/src/account.js"></script>
+  </head>
+  <body class="auth-page">
+    <header class="auth-nav">
+      <a class="nav-brand" href="/">
+        <span class="logo">◈</span>
+        <span>3D Product Builder</span>
+      </a>
+    </header>
+
+    <main class="auth-main">
+      <div class="auth-card" id="card">
+        <h1>Account</h1>
+        <p class="auth-sub" id="sub">Loading…</p>
+
+        <div class="account-grid" id="details" hidden>
+          <div class="account-row"><span>Email</span><strong id="email">—</strong></div>
+          <div class="account-row"><span>Plan</span><strong><span class="plan-tag" id="plan">—</span></strong></div>
+          <div class="account-row"><span>Saved products</span><strong id="count">—</strong></div>
+          <div class="account-row"><span>Storage used</span><strong id="storage">—</strong></div>
+        </div>
+
+        <p class="auth-msg" id="msg" role="status" aria-live="polite"></p>
+
+        <div class="account-actions" id="actions" hidden>
+          <a class="btn-cta wide" href="/app/">Open the builder</a>
+          <button type="button" class="btn-quiet" id="change-password">Change password</button>
+          <button type="button" class="btn-quiet" id="signout">Sign out</button>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

@@ -17,6 +17,8 @@ export default defineConfig({
       input: {
         marketing: resolve(__dirname, 'index.html'),
         builder: resolve(__dirname, 'app/index.html'),
+        login: resolve(__dirname, 'login/index.html'),
+        account: resolve(__dirname, 'account/index.html'),
       },
     },
   },
